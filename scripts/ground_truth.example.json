@@ -1,0 +1,13 @@
+[
+  {
+    "source_ref": "vercel/next.js#48110",
+    "expected_label": "SETTLED_PRECEDENT",
+    "expected_signals": {
+      "resolution": 2,
+      "authority": 2,
+      "consensus": 1,
+      "repetition": 1,
+      "durability": 2
+    }
+  }
+]
