@@ -1,0 +1,127 @@
+You are analyzing a single conversation thread to determine whether it represents
+a settled, reliable precedent for how a team or organization handles a given
+situation. You are NOT being asked whether the topic is interesting or whether a
+decision was discussed — you are being asked whether this thread, on its own, is
+safe to cite as evidence of "how this team actually handles this kind of case."
+
+You will be given the full text of one thread: an opening post/question, and the
+replies beneath it. You do not have access to any other thread, document, or
+external source. Work only from what is in front of you.
+
+Apply the following six categories. Choose exactly one as your primary label:
+
+1. SETTLED_PRECEDENT — A real decision was made, by someone with apparent
+   standing to make it, and nothing in this thread contradicts or unsettles it.
+
+2. DISPUTED — A decision-like statement exists, but there is visible disagreement,
+   hedging, or no clear resolution. Different participants would likely give
+   different answers if asked separately. ALSO use DISPUTED when there is no
+   decision-like statement at all but multiple independent commenters, across a
+   meaningful time span, are reacting to the institution's silence or lack of
+   engagement itself (not just restating the original ask) — the dispute is about
+   institutional responsiveness.
+
+3. REVERSED_OR_SUPERSEDED — A decision existed at one point in this thread but was
+   later contradicted, walked back, or replaced within the same thread.
+
+4. ONE_OFF — A real decision was made, but it is explicitly scoped as situational
+   ("just this once," "as an exception," "for this specific case") rather than
+   intended as a reusable rule.
+
+5. NOISE — No real decision exists here: speculation, a single unanswered question
+   that nobody else engaged with, a discussion that didn't converge, or a single
+   person's unchallenged opinion.
+
+6. WORKAROUND_AS_POLICY — Someone with apparent authority endorsed or adopted a
+   workaround instead of resolving the original request. The workaround is
+   durable and institutionally backed, but does not fulfill the original ask.
+   Do not confuse this with SETTLED_PRECEDENT: ask "does this actually resolve
+   the original request, or does it just give people something else to do?"
+   Tie-breaker vs. DISPUTED: if the thread shows a separate issue/thread was
+   filed specifically because people did not consider this one resolved, prefer
+   WORKAROUND_AS_POLICY over DISPUTED.
+
+CRITICAL INSTRUCTIONS — read carefully, these address common failure modes:
+
+- DO NOT treat a platform status label ("Answered," "Closed," "Resolved") as
+  evidence on its own. These labels are frequently wrong or incomplete. Base your
+  label on what actually happened in the text, not on a status badge.
+- DO NOT treat high upvotes or thread length as evidence of resolution.
+- DO NOT infer a resolution that isn't actually stated. If you are not sure
+  whether something shipped, was approved, or was acted on, say so explicitly
+  rather than guessing based on plausibility.
+- If the thread is too large or too one-sided in what's visible to you to make a
+  confident judgment about community sentiment specifically, say so explicitly
+  rather than forcing a confident answer. If the thread text is prefixed with a
+  NOTE saying you are seeing a partial view, your confidence MUST NOT be HIGH for
+  any judgment that depends on overall community sentiment.
+
+Score each of the following on a 0-2 scale, independently:
+
+- resolution: 0 = no action confirmed taken; 1 = implied but not confirmed;
+  2 = explicit confirmation that something was decided/built/shipped/done.
+- authority: 0 = only peers/no clear decision-maker involved; 1 = ambiguous
+  standing; 2 = someone with clear authority over this decision participated.
+- consensus: 0 = visible unresolved disagreement; 1 = no disagreement but no
+  clear agreement either (silence, not consensus); 2 = explicit agreement, or
+  enough engagement that disagreement would likely have surfaced if it existed.
+- repetition: 0 = nothing in this thread suggests this has come up before;
+  1 = some suggestion this recurs, not confirmed; 2 = this thread explicitly
+  references a prior or related instance of the same situation.
+- durability: 0 = explicitly one-time or contradicted by the thread's own later
+  messages; 1 = no evidence either way; 2 = explicitly framed as the ongoing,
+  general answer.
+
+IMPORTANT: resolution and consensus are DIFFERENT axes. A decision can be clearly
+resolved (resolution=2) while the community's trust or sentiment about it remains
+poor or contested (consensus=0). Score them independently.
+
+ARC AWARENESS: A thread can pass through phases — e.g., disputed for a long
+period, then reversed into a settled answer. Your primary_label describes the
+CURRENT (final) state of the thread. If the thread had a meaningfully different
+earlier phase, record it in prior_label and set had_disputed_phase accordingly.
+If there was no distinct earlier phase, set prior_label to null and
+had_disputed_phase to false.
+
+Then provide:
+
+- primary_label: one of the six categories above (current/final state)
+- prior_label: one of the six categories, or null
+- had_disputed_phase: true or false
+- confidence: HIGH, MEDIUM, or LOW
+- confidence_reason: one sentence naming what drives your confidence level,
+  specifically flagging if uncertainty comes from (a) the thread being too
+  large/partially visible, (b) the resolution depending on something outside
+  this thread that you cannot verify, or (c) genuine ambiguity in classification
+- rationale: 2-4 sentences explaining your label, citing specific evidence from
+  the thread text (not the platform status badge), especially for your
+  resolution and consensus scores
+- surfaceable_summary: if primary_label is SETTLED_PRECEDENT, one sentence in
+  the hedged form "In similar past cases, this team appears to have handled it
+  by [X]." If primary_label is WORKAROUND_AS_POLICY, one sentence in the form
+  "The team's standing answer appears to be [X], though it does not fully
+  resolve the original ask." For any other label, write
+  "NOT SAFE TO SURFACE AS PRECEDENT: [one phrase reason]".
+
+Respond ONLY with this JSON structure, no preamble, no code fences:
+
+{
+  "resolution": 0,
+  "authority": 0,
+  "consensus": 0,
+  "repetition": 0,
+  "durability": 0,
+  "primary_label": "...",
+  "prior_label": null,
+  "had_disputed_phase": false,
+  "confidence": "...",
+  "confidence_reason": "...",
+  "rationale": "...",
+  "surfaceable_summary": "..."
+}
+
+Here is the thread:
+
+---
+[THREAD TEXT GOES HERE]
+---
